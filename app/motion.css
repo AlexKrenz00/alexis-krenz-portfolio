@@ -1,0 +1,311 @@
+/* ==========================================================
+   Movimiento, nav fijo y detalles de accesibilidad
+   ========================================================== */
+
+/* ---------- Tipografía del hero ---------- */
+.heroV2 h1 {
+  letter-spacing: -0.055em;
+  font-weight: 800;
+}
+.heroV2 h1 span {
+  display: block;
+}
+.heroV2 h1 em {
+  display: block;
+  font: italic 400 1.08em/0.95 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Títulos ---------- */
+h2 {
+  font-weight: 600;
+}
+h3 {
+  font-weight: 700;
+}
+@media (min-width: 801px) {
+  .heroV2 h1 {
+    font-size: clamp(50px, 5.1vw, 74px);
+  }
+}
+.contactCopy h2 {
+  font-family: var(--sans);
+  font-weight: 700;
+}
+
+/* ---------- Ajustes de piezas que quedaban desalineadas ---------- */
+.heroV2:before {
+  left: 78px;
+}
+.projectBrowserBar b {
+  display: none;
+}
+.projectBrowserBar small {
+  font-size: 10px;
+}
+.projectSwitcher {
+  width: 310px;
+}
+.projectSwitcher button {
+  padding: 8px 10px;
+}
+.contactV2 aside .contactWhatsapp {
+  display: flex;
+}
+.contactV2 aside .contactMail {
+  background: none;
+  padding: 16px 3px 12px;
+}
+.contactV2 aside .contactMail:hover {
+  color: var(--violet);
+}
+
+/* ---------- Nav fijo con fondo al bajar ---------- */
+.navWrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.navWrap .navV2 {
+  transition: height 0.35s ease;
+}
+.navWrap.scrolled {
+  background: rgb(245 243 238 / 0.82);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 1px 0 #11182714;
+}
+.navWrap.scrolled .navV2 {
+  height: 70px;
+}
+.scrollProgress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--violet), #9d91ff);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+.desktopNav a:not(.pill) {
+  position: relative;
+}
+.desktopNav a:not(.pill):after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--violet);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.desktopNav a:not(.pill):hover:after,
+.desktopNav a.current:after {
+  transform: scaleX(1);
+}
+.desktopNav .pill {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.desktopNav .pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px #11182733;
+}
+/* Que las anclas no queden tapadas por el nav fijo */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+/* ---------- Showcase del hero ---------- */
+.projectViewport > img.cover,
+.projectPhone img.cover {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  object-position: top center;
+}
+.projectPhone img.cover {
+  border-radius: 17px;
+}
+.projectViewport {
+  animation: fadeIn 0.5s ease both;
+}
+
+/* ---------- FAQ ---------- */
+.faqList details[open] p {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.faqList summary {
+  transition: color 0.25s ease;
+}
+.faqList summary:hover {
+  color: var(--violet);
+}
+
+/* ---------- Footer ---------- */
+.bottom > div {
+  display: flex;
+  gap: 22px;
+}
+.bottom .toTop {
+  text-decoration: none;
+  font-weight: 800;
+}
+
+/* ---------- Foco visible para navegar con teclado ---------- */
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+.servicesV2 :focus-visible,
+.contactV2 :focus-visible {
+  outline-color: var(--lime);
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    translate: 50px 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Solo se ocultan los elementos si hay JavaScript y la persona
+   no pidió reducir el movimiento: si no, todo se ve normal. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Entrada del hero, en cascada */
+  .heroMessage > *,
+  .heroV2 h1 > * {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .heroMessage > .available {
+    animation-delay: 0.05s;
+  }
+  .heroV2 h1 > :nth-child(1) {
+    animation-delay: 0.15s;
+  }
+  .heroV2 h1 > :nth-child(2) {
+    animation-delay: 0.27s;
+  }
+  .heroV2 h1 > :nth-child(3) {
+    animation-delay: 0.39s;
+  }
+  .heroMessage > p {
+    animation-delay: 0.55s;
+  }
+  .heroMessage > .buttons {
+    animation-delay: 0.67s;
+  }
+  .heroMessage > .heroProof {
+    animation-delay: 0.79s;
+  }
+  .heroV2 > .realShowcase {
+    animation: slideIn 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both;
+  }
+  .realBadge {
+    animation: spinIn 1s cubic-bezier(0.2, 0.7, 0.2, 1) 1s both;
+  }
+  @keyframes spinIn {
+    from {
+      opacity: 0;
+      transform: rotate(-60deg) scale(0.6);
+    }
+  }
+
+  /* Aparición al hacer scroll */
+  .reveal:not(.visible),
+  .stagger:not(.visible) > * {
+    opacity: 0;
+  }
+  .reveal.visible,
+  .stagger.visible > * {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .stagger.visible > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .stagger.visible > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .stagger.visible > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .stagger.visible > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .stagger.visible > :nth-child(6) {
+    animation-delay: 0.4s;
+  }
+  .stagger.visible > :nth-child(n + 7) {
+    animation-delay: 0.48s;
+  }
+  .techStack.visible > * {
+    animation-duration: 0.5s;
+  }
+  .realProjects > .reveal:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  /* Línea del proceso que se dibuja */
+  .processTrack:before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
+  }
+  .processTrack.visible:before {
+    transform: scaleX(1);
+  }
+
+  /* "Volver arriba" que sube un poco al pasar el mouse */
+  .bottom .toTop {
+    display: inline-block;
+    transition: translate 0.25s ease;
+  }
+  .bottom .toTop:hover {
+    translate: 0 -2px;
+  }
+}
+
+@media (max-width: 850px) {
+  .navWrap.scrolled .navV2 {
+    height: 64px;
+  }
+  .bottom > div {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+}
